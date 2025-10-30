@@ -3,6 +3,7 @@ import Header from './components/Header';
 import Treanding from './components/Treanding';
 import Card from './components/Card';
 import Dropdown from './components/Dropdown';
+import Footer from './components/Footer';
 
 const App = () => {
   return (
@@ -11,6 +12,7 @@ const App = () => {
       <Treanding />
       <Card />
       <Dropdown />
+      <Footer />
     </div>
   );
 }

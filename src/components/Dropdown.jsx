@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 const faqData = [
     {
         question: "What is Netflix?",
@@ -23,22 +23,30 @@ const faqData = [
     }
 ]
 const Dropdown = () => {
+    const [activeToggle, setActiveToggle] = useState(null);
+    const Toggle = (index) => {
+        setActiveToggle(prev => (prev === index ? null : index));
+    }
     return (
         <div className='bg-black text-white px-30 py-8'>
             <h1 className="font-semibold text-3xl mb-8">Frequently Asked Questions
             </h1>
             <div>
                 {faqData.map((item,index) => (
-                    <div key={index} className="mb-4 border border-gray-700 py-3 px-3 bg-gray-800 border-b-indigo-500 hover:bg-gray-900 h-20">
-                        <details>
-                            <summary className="cursor-pointer  text-2xl ">
-                                {item.question}
-                            </summary>
-                            <p className="text-xl mb-9 mt-9 ">{item.answer}</p>
-                        </details>
+                    <div key={index} className="mb-4 border border-gray-700 py-3 px-3 bg-gray-800 border-b-indigo-500 hover:bg-gray-900 ">
+                        <button
+                            onClick={() => Toggle(index)}
+                            className="w-full text-left px-6 py-4 text-2xl font-medium focus:outline-none"
+                        >
+                            {item.question}
+                        </button>
+                        {activeToggle === index && (
+                            <p className="text-lg text-gray-300 px-6 pb-6 transition-all duration-300 ease-in-out">
+                                {item.answer}
+                            </p>
+                        )}
                     </div>
                 ))}
-
             </div>
         </div>
     );
